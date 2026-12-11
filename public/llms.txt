@@ -17,7 +17,7 @@
 - Custom furniture, carved prayer altars (Carve Studio)
 - 3D wall murals, false ceilings and lighting
 - Exterior design and turnkey execution
-- Prokolpo Academy: 6-month offline interior design course in Chattogram (https://prokolpo-academy.vercel.app)
+- Prokolpo Academy: 6-month offline interior design course in Chattogram (https://academy.prokolpo-designs.com)
 
 ## Projects
 - [Japandi Residence — 3D Design](/projects/japandi): Bashabo, Dhaka; 2,400 sft; client: Private residence; Full interior design · Japandi style.
