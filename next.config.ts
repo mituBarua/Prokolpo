@@ -1,12 +1,13 @@
 import type { NextConfig } from 'next';
 
+// Static export: `next build` writes the whole site to ./out,
+// which Cloudflare serves for free (see wrangler.jsonc).
 const nextConfig: NextConfig = {
+  output: 'export',
   images: {
-    formats: ['image/avif', 'image/webp'],
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
     deviceSizes: [390, 640, 828, 1080, 1280, 1600],
-  },
-  async headers() {
-    return [{ source: '/projects/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
   },
 };
 export default nextConfig;

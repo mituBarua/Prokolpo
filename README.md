@@ -9,7 +9,18 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
-## Deploy to Vercel
+## Deploy to Cloudflare (free)
+The site is a static export (`next build` → `./out`), served by Cloudflare Workers static assets (`wrangler.jsonc`).
+Project photos are pre-resized to WebP by `scripts/optimize-images.mjs` during `npm run build`.
+
+1. Cloudflare dashboard → Compute → Workers & Pages → Create → **Import a repository** → pick this repo.
+2. Build command: `npm run build` · Deploy command: `npx wrangler deploy`.
+3. Variables → add `NEXT_PUBLIC_SITE_URL` = `https://<your-domain>`.
+4. After deploy: the Worker → Settings → Domains & Routes → Add → Custom domain → `<your-domain>` (and `www.`).
+
+Local check: `npm run preview` (http://localhost:8787).
+
+## Deploy to Vercel (old)
 1. Push this folder to a GitHub repo.
 2. Vercel → Add New Project → import the repo (framework: Next.js, no settings needed).
 3. When you have a domain, set the env var `NEXT_PUBLIC_SITE_URL` (e.g. `https://prokolpo.com.bd`) and redeploy —
