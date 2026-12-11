@@ -1,7 +1,7 @@
 // Central business info — used by pages, metadata and structured data.
-// Set NEXT_PUBLIC_SITE_URL in Vercel once you have a domain (e.g. https://prokolpo.com.bd).
+// Site address; NEXT_PUBLIC_SITE_URL can override it.
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://prokolpo-designs.vercel.app').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://prokolpo-designs.com').replace(/\/$/, ''),
   name: 'Prokolpo',
   legalName: 'Prokolpo Designs',
   nameBn: 'প্রকল্প',
@@ -21,7 +21,7 @@ export const site = {
     country: 'BD',
   },
   facebook: 'https://www.facebook.com/Prokolpo.Designs',
-  academy: 'https://prokolpo-academy.vercel.app',
+  academy: 'https://academy.prokolpo-designs.com',
   years: 14,
   projectsDone: 200,
 };
