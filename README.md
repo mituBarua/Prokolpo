@@ -9,11 +9,14 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repo.
-2. Vercel → Add New Project → import the repo (framework: Next.js, no settings needed).
-3. When you have a domain, set the env var `NEXT_PUBLIC_SITE_URL` (e.g. `https://prokolpo.com.bd`) and redeploy —
-   canonical URLs, sitemap and structured data use it.
+## Deploy (Cloudflare Workers — static)
+The site is a static export (`output: 'export'` in `next.config.ts`); `next build` writes everything to `out/`,
+which Cloudflare serves as static assets (config in `wrangler.jsonc`, cache headers in `public/_headers`).
+
+- **Auto-deploy:** Cloudflare dashboard → Workers & Pages → `prokolpo-website` is connected to this GitHub repo;
+  every push to `main` builds (`npm run build`) and deploys (`npx wrangler deploy`).
+- **Manual deploy from your Mac:** `npx wrangler login` once, then `npm run deploy`.
+- **Local preview of the Cloudflare build:** `npm run preview` → http://localhost:8787
 
 ## Where to edit
 - **Projects / photos** → `lib/projects.json` (+ images in `public/projects/`). Each project gets its own page at `/projects/<id>` automatically.

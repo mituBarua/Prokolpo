@@ -1,12 +1,14 @@
 import type { NextConfig } from 'next';
 
+// Static export for Cloudflare Workers (static assets).
+// Every page is pre-rendered at build time into the `out/` folder.
 const nextConfig: NextConfig = {
+  output: 'export',
   images: {
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [390, 640, 828, 1080, 1280, 1600],
+    // No image optimization server on a static host — photos in public/projects
+    // are already compressed JPGs (~300 KB max), so they are served as-is.
+    unoptimized: true,
   },
-  async headers() {
-    return [{ source: '/projects/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
-  },
+  // Cache-Control for /projects/* now lives in public/_headers.
 };
 export default nextConfig;
