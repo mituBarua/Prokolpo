@@ -11,6 +11,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { site } from '@/lib/site';
+import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -81,6 +82,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div id="main">{children}</div>
         <Footer />
         <Reveal />
+          <Script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "90ce57afb8854a9fb97db93517a637e1"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
